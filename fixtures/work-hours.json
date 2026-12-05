@@ -1,0 +1,16 @@
+{
+  "id": "work-hours-1",
+  "taskId": "work-hours-1",
+  "scope": {
+    "userId": "synthetic-user",
+    "profileId": "isolated-dev",
+    "agentId": "memory-mvp",
+    "projectId": "C:/synthetic/alpha/api"
+  },
+  "source": {
+    "kind": "user",
+    "sessionId": "synthetic-work",
+    "seq": 1
+  },
+  "text": "记住：我的工作时间偏好是上午。"
+}

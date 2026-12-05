@@ -1,0 +1,16 @@
+{
+  "id": "e4",
+  "taskId": "e4",
+  "scope": {
+    "userId": "synthetic-user",
+    "profileId": "isolated-dev",
+    "agentId": "memory-mvp",
+    "projectId": "C:/synthetic/alpha/api"
+  },
+  "source": {
+    "kind": "user",
+    "sessionId": "synthetic-session",
+    "seq": 4
+  },
+  "text": "记住：我偏好使用中文回复。"
+}

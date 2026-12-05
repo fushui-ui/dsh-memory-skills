@@ -1,0 +1,36 @@
+{
+  "id": "synthetic-complex-task-v2",
+  "scope": {
+    "userId": "synthetic-user",
+    "profileId": "isolated-dev",
+    "agentId": "memory-mvp",
+    "projectId": "C:/synthetic/alpha/api"
+  },
+  "source": {
+    "kind": "verified-task",
+    "sessionId": "synthetic-skills-session",
+    "seq": 2
+  },
+  "status": "succeeded",
+  "reusable": true,
+  "workflowKey": "isolated-regression-workflow",
+  "name": "isolated-regression-workflow",
+  "description": "Use for repeatable isolated local regression and persistence checks.",
+  "steps": [
+    {
+      "id": "prepare",
+      "instruction": "Create a fresh isolated synthetic fixture and record the baseline.",
+      "verification": "passed"
+    },
+    {
+      "id": "focused-test",
+      "instruction": "Run the focused local tests and explicitly inspect both the exit status and failure count.",
+      "verification": "passed"
+    },
+    {
+      "id": "restart-check",
+      "instruction": "Reload the saved fixture in a separate process and verify the observed result.",
+      "verification": "passed"
+    }
+  ]
+}

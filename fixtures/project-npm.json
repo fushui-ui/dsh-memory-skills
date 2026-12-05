@@ -1,0 +1,16 @@
+{
+  "id": "e2",
+  "taskId": "e2",
+  "scope": {
+    "userId": "synthetic-user",
+    "profileId": "isolated-dev",
+    "agentId": "memory-mvp",
+    "projectId": "C:/synthetic/alpha/api"
+  },
+  "source": {
+    "kind": "user",
+    "sessionId": "synthetic-session",
+    "seq": 2
+  },
+  "text": "更正：这个项目改用 npm。"
+}

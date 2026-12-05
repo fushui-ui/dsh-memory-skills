@@ -1,0 +1,16 @@
+{
+  "id": "e1",
+  "taskId": "e1",
+  "scope": {
+    "userId": "synthetic-user",
+    "profileId": "isolated-dev",
+    "agentId": "memory-mvp",
+    "projectId": "C:/synthetic/alpha/api"
+  },
+  "source": {
+    "kind": "user",
+    "sessionId": "synthetic-session",
+    "seq": 1
+  },
+  "text": "记住：这个项目使用 pnpm。"
+}

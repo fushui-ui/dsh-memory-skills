@@ -1,0 +1,16 @@
+{
+  "id": "e3",
+  "taskId": "e3",
+  "scope": {
+    "userId": "synthetic-user",
+    "profileId": "isolated-dev",
+    "agentId": "memory-mvp",
+    "projectId": "C:/synthetic/alpha/api"
+  },
+  "source": {
+    "kind": "user",
+    "sessionId": "synthetic-session",
+    "seq": 3
+  },
+  "text": "忘记这个项目的包管理器偏好。"
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="workbench-token" content="__WORKBENCH_TOKEN__">
+  <meta name="color-scheme" content="light">
+  <title>Memory / Skills · 本地工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到工作区</a>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">M<span>+</span>S</div>
+    <div class="brand-copy"><p class="eyebrow">LOCAL LEARNING WORKBENCH</p><h1>记忆与技能工作台</h1></div>
+    <div class="environment-tag"><span class="tag-dot"></span>Mock 模式 · 未连接 DSH</div>
+  </header>
+  <div class="workspace-bar">
+    <div><span class="field-kicker">当前合成项目</span><div class="scope-switch" role="group" aria-label="切换合成项目">
+      <button type="button" data-scope="alpha" data-lock class="scope active" aria-pressed="true">Alpha <span>项目 A</span></button>
+      <button type="button" data-scope="beta" data-lock class="scope" aria-pressed="false">Beta <span>项目 B</span></button>
+    </div></div>
+    <div class="budget"><span>累计 Mock 调用 <strong id="budget-calls">—</strong></span><span>累计输入 <strong id="budget-bytes">—</strong> 字节</span><button type="button" id="refresh" class="button subtle" data-lock>刷新状态</button></div>
+  </div>
+  <div class="notice"><strong>这是独立的本地初版，不是已启用的 DSH 插件。</strong>仅使用合成任务与确定性 Mock，不访问真实模型。个人偏好可跨 Alpha/Beta；项目事实与 Skills 严格隔离。</div>
+  <div id="status" class="status info" role="status" aria-live="polite"><span class="status-symbol" aria-hidden="true">●</span><span id="status-text">正在连接本地工作台…</span></div>
+  <nav class="tabs" role="tablist" aria-label="工作台区域">
+    <button type="button" class="tab active" data-tab="memory" role="tab" tabindex="0" aria-controls="memory-panel" aria-selected="true">01 <span>长期记忆</span><small id="memory-count">0</small></button>
+    <button type="button" class="tab" data-tab="skills" role="tab" tabindex="-1" aria-controls="skills-panel" aria-selected="false">02 <span>技能学习</span><small id="skills-count">0</small></button>
+    <button type="button" class="tab" data-tab="activity" role="tab" tabindex="-1" aria-controls="activity-panel" aria-selected="false">03 <span>操作记录</span></button>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section id="memory-panel" class="panel" aria-labelledby="memory-heading">
+      <div class="section-heading"><div><p class="eyebrow">MEMORY</p><h2 id="memory-heading">保留事实，不保留猜测</h2></div><span class="soft-tag">低风险语法自动保存 · 其他候选需审批</span></div>
+      <div class="memory-layout">
+        <section class="card composer"><div class="card-top"><h3>输入一条合成记忆</h3><span class="step-badge">写入</span></div>
+          <p class="muted">Mock 只识别下面示例中的明确语法，不代表通用语义理解。请勿输入私人对话、密钥或密码。</p>
+          <form id="memory-form"><label for="memory-text">用户直接表达</label><textarea id="memory-text" rows="5" maxlength="4096" data-lock placeholder="记住：这个项目使用 pnpm。" required></textarea>
+            <div class="example-list" aria-label="填入合成示例">
+              <button type="button" class="example" data-example="记住：这个项目使用 pnpm。" data-lock>项目使用 pnpm</button>
+              <button type="button" class="example" data-example="更正：这个项目改用 npm。" data-lock>更正为 npm</button>
+              <button type="button" class="example" data-example="记住：我偏好使用中文回复。" data-lock>中文个人偏好</button>
+              <button type="button" class="example" data-example="记住：我的工作时间偏好是上午。" data-lock>待审批的其他偏好</button>
+            </div>
+            <details class="request-detail"><summary>重放与操作编号</summary><label for="memory-request-id">操作编号（同内容可重放）</label><input id="memory-request-id" type="text" maxlength="128" data-lock><button type="button" id="new-request" class="text-button" data-lock>生成新编号</button></details>
+            <button type="submit" id="memory-submit" class="button primary wide" data-lock>提取并保存／提出候选 <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="footnote">同一编号与内容重放不应重复调用。遗忘会清除此 MVP 中的对应事实明文，不删除 DSH 或原始聊天。</p>
+        </section>
+        <div class="memory-results"><section class="card"><div class="card-top"><div><h3>当前可召回记忆</h3><p class="muted small">这是当前作用域的实际召回结果，来源可展开。</p></div><span id="fact-count" class="number-tag">0</span></div>
+          <label class="sr-only" for="memory-query">过滤当前召回结果</label><input id="memory-query" class="search" type="search" placeholder="过滤已召回的 key 或值（不是语义检索）">
+          <div id="facts" class="item-list"><p class="empty">连接后显示当前项目的记忆。</p></div>
+        </section><section class="card"><div class="card-top"><h3>待审批记忆</h3><span id="proposal-count" class="number-tag">0</span></div><p class="muted small">冲突或不在自动保存白名单中的内容，只能由你明确批准。</p><div id="memory-proposals" class="item-list"><p class="empty">尚无候选。</p></div></section></div>
+      </div>
+    </section>
+    <section id="skills-panel" class="panel" aria-labelledby="skills-heading" hidden>
+      <div class="section-heading"><div><p class="eyebrow">SKILL WORKSHOP</p><h2 id="skills-heading">经验先成为候选，再成为技能</h2></div><span class="soft-tag">所有发布与恢复都需你确认</span></div>
+      <section class="card fixture-card"><div><h3>运行合成学习任务</h3><p class="muted">v1 / v2 是预先定义的已验证步骤夹具，不是实际生产任务的成功证明。学习不会自动发布文件。</p></div><div class="fixture-actions"><button type="button" class="button primary" data-fixture="v1" data-lock>学习合成 v1</button><button type="button" class="button secondary" data-fixture="v2" data-lock>学习同名改进 v2</button><button type="button" class="button subtle" data-fixture="failed" data-lock>检查失败任务拒绝</button></div></section>
+      <div class="skills-layout"><section class="card candidate-list"><div class="card-top"><h3>技能候选</h3><span id="candidate-count" class="number-tag">0</span></div><div id="skill-candidates" class="item-list"><p class="empty">先运行一项合成学习任务。</p></div></section>
+        <section class="card review-card" id="skill-review"><div class="card-top"><h3>候选审阅</h3><span class="step-badge">审批</span></div><div id="review-empty" class="empty roomy">选择左侧候选，查看旧正文、新正文、来源和精确审批哈希。</div><div id="review-content" hidden>
+          <div id="review-summary" class="review-summary"></div><div id="review-warning" class="inline-warning" hidden></div>
+          <div class="comparison"><section><h4>当前已发布正文</h4><pre id="review-before" class="code-block"></pre></section><section><h4>本次候选正文 · SKILL.md</h4><pre id="review-after" class="code-block"></pre></section></div>
+          <details class="source-details" open><summary>来源与哈希绑定</summary><pre id="review-metadata" class="metadata"></pre></details>
+          <label class="confirmation"><input type="checkbox" id="skill-approval-check" data-lock><span>我已审阅正文与来源，明确批准下方显示的<strong>这个精确审批哈希</strong>，不是授权以后自动发布。</span></label>
+          <code id="approval-hash" class="hash"></code><button type="button" id="skill-approve" class="button primary wide" data-lock disabled>确认发布此精确候选</button>
+        </div></section></div>
+      <section class="card managed-card"><div class="card-top"><div><h3>已发布技能与版本历史</h3><p class="muted small">仅展示此项目的受管文件；存在文件不代表已被 DSH 发现或使用。恢复会创建新版本。</p></div><span id="managed-count" class="number-tag">0</span></div><div id="managed-skills" class="item-list"><p class="empty">还没有经你审批发布的技能。</p></div></section>
+    </section>
+    <section id="activity-panel" class="panel" aria-labelledby="activity-heading" hidden><div class="section-heading"><div><p class="eyebrow">OBSERVABLE RESULTS</p><h2 id="activity-heading">看结果，不只看 HTTP 成功</h2></div><button type="button" id="clear-activity" class="button subtle">清空页面记录</button></div><p class="muted">仅本页面会话记录；不显示认证 token。rejected、failed、budget_exhausted 和嵌套拒绝会明确提示，不把 HTTP 200 当成功。</p><div id="activity-list" class="activity-list"><p class="empty">操作后会显示真实业务状态和返回数据。</p></div></section>
+    <details class="scope-detail"><summary>当前隔离作用域与限制</summary><pre id="scope-details" class="metadata">尚未连接。</pre><p>本地同权限进程不在此工作台的防御边界内。Mock 调用与 UTF-8 字节不等于真实模型 Token 或费用。</p></details>
+  </main>
+  <footer><span>本地优先 · 无外部资源 · 显式审批</span><span id="connection-state">正在连接</span></footer>
+  <dialog id="forget-dialog"><form method="dialog"><div class="dialog-heading"><h3>确认遗忘</h3><button type="button" class="icon-button" data-dialog-close="forget-dialog" aria-label="取消遗忘" data-lock>×</button></div><p id="forget-summary"></p><p class="muted">将清除本 MVP 存储中的对应事实明文及相关候选，并阻止自动重学。不会删除原始聊天。</p><button type="button" id="confirm-forget" class="button danger wide" data-lock>确认遗忘此条记忆</button></form></dialog>
+  <dialog id="memory-approval-dialog"><form method="dialog"><div class="dialog-heading"><h3>审阅记忆候选</h3><button type="button" class="icon-button" data-dialog-close="memory-approval-dialog" aria-label="取消审批" data-lock>×</button></div><pre id="memory-approval-detail" class="metadata"></pre><label class="confirmation"><input type="checkbox" id="memory-approval-check" data-lock><span>我明确同意将这条具体内容保存为记忆。</span></label><button type="button" id="confirm-memory-approval" class="button primary wide" data-lock disabled>批准这条记忆</button></form></dialog>
+  <dialog id="restore-dialog"><form method="dialog"><div class="dialog-heading"><h3>恢复历史技能版本</h3><button type="button" class="icon-button" data-dialog-close="restore-dialog" aria-label="取消恢复" data-lock>×</button></div><p>恢复会发布一个新版本，保留当前历史；不会执行技能步骤。</p><pre id="restore-detail" class="metadata"></pre><label class="confirmation"><input type="checkbox" id="restore-check" data-lock><span>我确认恢复这个历史版本，并以显示的当前哈希作为本次基线。</span></label><button type="button" id="confirm-restore" class="button primary wide" data-lock disabled>确认创建恢复版本</button></form></dialog>
+</body>
+</html>
